@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export function Container({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-[1024px] px-8 max-compact:px-[22px] max-tiny:px-4", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-[1200px] px-8 max-compact:px-[22px] max-tiny:px-4", className)} {...props} />;
 }
 
 export function Section({ className, surface, ...props }: React.ComponentProps<"section"> & { surface?: boolean }) {

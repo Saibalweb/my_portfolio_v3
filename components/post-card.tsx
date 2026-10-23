@@ -9,9 +9,9 @@ export function PostCard({ post, showDescription = true, showTags = true, classN
       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
       {post.readingTime && <><span aria-hidden="true">·</span><span>{post.readingTime}</span></>}
     </div>
-    <h3 className="text-[22px] font-semibold leading-[1.3] tracking-[-0.03em] max-compact:text-[20px]">{post.title}</h3>
-    {showDescription && post.description && <p className="max-w-[640px] text-sm leading-[1.75] text-muted-foreground">{post.description}</p>}
-    {showTags && post.tags.length > 0 && <div className="flex flex-wrap gap-1.5">{post.tags.map(tag => <span key={tag} className="rounded-full bg-accent px-[9px] py-[3px] text-xs font-semibold tracking-[0.02em] text-accent-foreground">{tag}</span>)}</div>}
-    <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-primary [&_svg]:size-[15px] [&_svg]:transition-transform group-hover:[&_svg]:translate-x-0.5 group-hover:[&_svg]:-translate-y-0.5">Read post <ArrowUpRight /></span>
+    <h3 className="text-[24px] font-semibold leading-[1.3] tracking-[-0.03em] max-compact:text-[21px]">{post.title}</h3>
+    {showDescription && post.description && <p className="max-w-[640px] text-[15px] leading-[1.75] text-muted-foreground">{post.description}</p>}
+    {showTags && post.tags.length > 0 && <div className="flex flex-wrap gap-1.5">{post.tags.map(tag => <span key={tag} className="rounded-full bg-accent px-[9px] py-[3px] text-[13px] font-semibold tracking-[0.02em] text-accent-foreground">{tag}</span>)}</div>}
+    <span className="mt-1 inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary [&_svg]:size-[15px] [&_svg]:transition-transform group-hover:[&_svg]:translate-x-0.5 group-hover:[&_svg]:-translate-y-0.5">Read post <ArrowUpRight /></span>
   </Link>;
 }

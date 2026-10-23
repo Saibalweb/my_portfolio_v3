@@ -15,7 +15,7 @@ function isActive(href: string, pathname: string, section: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
-const navLink = "font-heading text-sm font-medium tracking-[-0.005em] text-muted-foreground transition-colors hover:text-primary aria-[current=page]:font-semibold aria-[current=page]:text-primary";
+const navLink = "font-heading text-[16px] font-medium tracking-[-0.005em] text-foreground transition-colors hover:text-primary aria-[current=page]:font-semibold aria-[current=page]:text-primary dark:text-white dark:hover:text-primary dark:aria-[current=page]:text-primary";
 
 export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -39,10 +39,10 @@ export function SiteHeader() {
     <Container className="flex h-[76px] items-center justify-between gap-[30px] max-tablet:gap-5 max-compact:h-[66px] max-compact:gap-3">
       <Link href="/#home" aria-label="Saibal home"><Wordmark /></Link>
       <nav className="flex items-center gap-[26px] max-tablet:gap-[17px] max-mobile:hidden" aria-label="Main navigation">
-        {navigation.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href, pathname, active) ? "page" : undefined} className={navLink + " max-tablet:text-[13px]"}>{item.label}</Link>)}
+        {navigation.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href, pathname, active) ? "page" : undefined} className={navLink + " max-tablet:text-[14px]"}>{item.label}</Link>)}
       </nav>
       <div className="flex items-center gap-3 max-tablet:gap-[5px] max-compact:gap-[5px]">
-        <Button asChild size="sm" variant="cta" className="max-compact:h-[33px] max-compact:px-3 max-compact:text-xs max-compact:[&_svg]:size-[13px]"><Link href="/#contact">Let's Talk <ArrowUpRight /></Link></Button>
+        <Button asChild size="sm" variant="cta" className="text-[16px] max-tablet:text-[14px] max-compact:h-[33px] max-compact:px-3 max-compact:text-sm max-compact:[&_svg]:size-[13px]"><Link href="/#contact">Let's Talk <ArrowUpRight /></Link></Button>
         <Button variant="ghost" size="icon" className="max-compact:size-[34px]" aria-label={mounted && resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
           {mounted && resolvedTheme === "dark" ? <Sun /> : <Moon />}
         </Button>
