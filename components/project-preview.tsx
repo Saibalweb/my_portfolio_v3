@@ -6,7 +6,7 @@ import type { Project } from "@/lib/portfolio";
 const posterClass = ["bg-secondary", "bg-accent", "bg-preview"];
 
 export function ProjectPreview({ project }: { project: Project }) {
-  return <div className="flex min-w-0 flex-col items-center justify-center bg-preview px-8 pb-[23px] pt-10 max-tablet:px-[22px] max-compact:p-[32px_30px_22px]" aria-label={project.name + " illustrative interface preview"}>
+  return <div className="flex min-w-0 flex-col items-center justify-center bg-preview px-8 pb-[23px] pt-10 max-tablet:px-6 max-compact:p-[32px_30px_22px]" aria-label={project.name + " illustrative interface preview"}>
     <div className="w-full max-w-[315px] overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--border)_75%,transparent)] bg-card shadow-[0_12px_22px_-9px_rgb(var(--shadow-color)_/_0.13)] max-compact:max-w-[300px]">
       <div className="flex h-[29px] items-center gap-2.5 border-b border-border px-3 text-[8px] text-muted-foreground"><span className="flex gap-[3px]"><i className="size-1 rounded-full bg-border" /><i className="size-1 rounded-full bg-border" /><i className="size-1 rounded-full bg-border" /></span><span>{project.name.toLowerCase()}.app</span><ArrowUpRight className="ml-auto size-3" /></div>
       {project.id === "docrx" ? <div className="p-[19px] text-[10px]">

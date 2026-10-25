@@ -4,7 +4,7 @@ import { formatPostDate, type PostMeta } from "@/lib/posts";
 import { cn } from "@/lib/utils";
 
 export function PostCard({ post, showDescription = true, showTags = true, className }: { post: PostMeta; showDescription?: boolean; showTags?: boolean; className?: string }) {
-  return <Link href={`/blog/${post.slug}`} className={cn("group flex flex-col gap-2.5 rounded-[14px] border border-border bg-card px-7 py-[26px] transition-[border-color,box-shadow] hover:border-primary/35 hover:shadow-[0_10px_28px_-18px_rgb(var(--shadow-color)_/_0.35)] max-compact:px-[18px] max-compact:py-5", className)}>
+  return <Link href={`/blog/${post.slug}`} className={cn("group flex flex-col gap-2.5 rounded-[14px] border border-border bg-card px-7 py-[26px] transition-[border-color,box-shadow] hover:border-primary/35 hover:shadow-[0_10px_28px_-18px_rgb(var(--shadow-color)_/_0.35)] max-compact:px-5 max-compact:py-5", className)}>
     <div className="flex items-center gap-2 text-[13px] tracking-[0.01em] text-muted-foreground">
       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
       {post.readingTime && <><span aria-hidden="true">·</span><span>{post.readingTime}</span></>}
