@@ -28,8 +28,7 @@ export function Hero() {
             Available for Freelance Projects
           </Badge>
           <p className="mt-6 flex flex-wrap gap-[10px] text-[13px] font-semibold tracking-[0.09em] text-muted-foreground uppercase max-tablet:gap-1.5 max-compact:mt-[23px] max-compact:gap-[7px]">
-            Hi, I&apos;m Saibal <span className="opacity-45">/</span> React Native &amp; Full-Stack
-            Developer
+            Hi, I&apos;m <span className= "text-primary font-bold ">Saibal Kole</span>
           </p>
           <h1 className="mt-[17px] max-w-[700px] text-[clamp(44px,4vw,60px)] leading-[1.1] font-bold tracking-[-0.055em] max-tablet:text-[46px] max-mobile:text-[40px] max-compact:mt-[15px] max-compact:max-w-[540px] max-compact:text-[clamp(37px,8.7vw,54px)] max-compact:leading-[1.12] max-compact:tracking-[-0.045em] max-tiny:text-[34px]">
             I Build Mobile Apps &amp; Custom Web Solutions<span className="text-cta-text">.</span>

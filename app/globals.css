@@ -76,6 +76,7 @@
 /* Custom breakpoints matching the original desktop-first design. */
 @theme {
   --breakpoint-tiny: 360px;
+  --breakpoint-xs: 500px;
   --breakpoint-compact: 700px;
   --breakpoint-mobile: 960px;
   --breakpoint-tablet: 1200px;

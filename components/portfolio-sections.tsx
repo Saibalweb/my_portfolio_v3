@@ -9,12 +9,11 @@ import { Container, Section, IconBox, textLinkClass } from "@/components/primiti
 import { experience, process, profile, projects, services, stack } from "@/lib/portfolio";
 
 const grid4 =
-  "grid grid-cols-4 gap-5 max-tablet:gap-3.5 max-mobile:grid-cols-2 max-mobile:gap-5 max-compact:gap-3.5 max-tiny:grid-cols-1";
+  "grid grid-cols-4 gap-5 max-tablet:gap-3.5 max-mobile:grid-cols-2 max-mobile:gap-5 max-compact:gap-3.5 max-xs:grid-cols-1";
 const cardPad =
   "p-[26px_24px_22px] max-tablet:p-[24px_20px_20px] max-mobile:p-[24px_22px_20px] max-compact:p-[22px_20px_20px]";
 const cardTitle = "text-[17px] leading-[1.4] max-mobile:text-[18px] max-compact:text-[16px]";
-const cardDescription =
-  "mt-[7px] text-sm leading-[1.8] max-compact:leading-[1.75] ";
+const cardDescription = "mt-[7px] text-sm leading-[1.8] max-compact:leading-[1.75] ";
 
 export function WorkSection() {
   return (
