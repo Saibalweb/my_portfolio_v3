@@ -12,11 +12,11 @@ A portfolio has two very different kinds of content, and treating them the same 
 
 ## Choosing a routing model
 
-| Approach | Portfolio sections | Blog posts | Verdict |
-| --- | --- | --- | --- |
-| All anchors | Fast scroll | Not shareable, weak SEO | Avoid |
-| All separate pages | Extra reloads, lost context | Fine | Overkill |
-| Hybrid | Anchors on `/` | `/blog` and `/blog/[slug]` | Use this |
+| Approach           | Portfolio sections          | Blog posts                 | Verdict  |
+| ------------------ | --------------------------- | -------------------------- | -------- |
+| All anchors        | Fast scroll                 | Not shareable, weak SEO    | Avoid    |
+| All separate pages | Extra reloads, lost context | Fine                       | Overkill |
+| Hybrid             | Anchors on `/`              | `/blog` and `/blog/[slug]` | Use this |
 
 The hybrid model keeps the single-page feel where it helps and gives the blog real URLs where it matters.
 
@@ -26,7 +26,7 @@ With file-based MDX, the blog is fully static — no server rendering needed at 
 
 ```ts
 export async function generateStaticParams() {
-  return getPostSlugs().map(slug => ({ slug }));
+  return getPostSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props) {

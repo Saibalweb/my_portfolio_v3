@@ -9,7 +9,7 @@ export function rehypeTableWrapper() {
   return (tree: HastNode) => {
     const walk = (node: HastNode) => {
       if (!node.children) return;
-      node.children = node.children.map(child => {
+      node.children = node.children.map((child) => {
         if (child.type === "element" && child.tagName === "table") {
           return {
             type: "element",

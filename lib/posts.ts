@@ -24,14 +24,14 @@ function getSlugs() {
   if (!fs.existsSync(postsDirectory)) return [];
   return fs
     .readdirSync(postsDirectory)
-    .filter(file => file.endsWith(".mdx") || file.endsWith(".md"))
-    .map(file => file.replace(/\.mdx?$/, ""));
+    .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"))
+    .map((file) => file.replace(/\.mdx?$/, ""));
 }
 
 function readPost(slug: string): Post {
   const filePath = [".mdx", ".md"]
-    .map(ext => path.join(postsDirectory, `${slug}${ext}`))
-    .find(candidate => fs.existsSync(candidate));
+    .map((ext) => path.join(postsDirectory, `${slug}${ext}`))
+    .find((candidate) => fs.existsSync(candidate));
 
   if (!filePath) throw new Error(`Post not found: ${slug}`);
 
@@ -55,7 +55,7 @@ export function getPostSlugs() {
 
 export function getAllPosts(): PostMeta[] {
   return getSlugs()
-    .map(slug => {
+    .map((slug) => {
       const { content: _content, ...meta } = readPost(slug);
       return meta;
     })
@@ -74,5 +74,9 @@ export function formatPostDate(date: string) {
   if (!date) return "";
   const parsed = new Date(date);
   if (Number.isNaN(parsed.getTime())) return date;
-  return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }).format(parsed);
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(parsed);
 }
