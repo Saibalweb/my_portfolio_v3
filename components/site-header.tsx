@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, Menu, Moon, Sun } from "lucide-react";
-import { navigation } from "@/lib/portfolio";
+import { navigation, profile } from "@/lib/portfolio";
+import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/brand-icons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,6 +26,12 @@ function isActive(href: string, pathname: string, section: string) {
 
 const navLink =
   "font-heading text-[16px] font-medium tracking-[-0.005em] text-foreground transition-colors hover:text-primary aria-[current=page]:font-semibold aria-[current=page]:text-primary dark:text-white dark:hover:text-primary dark:aria-[current=page]:text-primary";
+
+const socials = [
+  { label: "GitHub", href: profile.github, Icon: GitHubIcon },
+  { label: "LinkedIn", href: profile.linkedin, Icon: LinkedInIcon },
+  { label: "X (Twitter)", href: profile.twitter, Icon: XIcon },
+] as const;
 
 export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -71,16 +78,21 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-3 max-tablet:gap-[5px] max-compact:gap-[5px]">
-          <Button
-            asChild
-            size="sm"
-            variant="cta"
-            className="text-[16px] max-tablet:text-[14px] max-compact:h-[33px] max-compact:px-3 max-compact:text-sm max-compact:[&_svg]:size-[13px]"
-          >
-            <Link href="/#contact">
-              Let&apos;s Talk <ArrowUpRight />
-            </Link>
-          </Button>
+          <nav className="flex items-center gap-1 max-mobile:hidden" aria-label="Social links">
+            {socials.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-primary [&_svg]:size-4"
+              >
+                <Icon />
+              </a>
+            ))}
+          </nav>
+          <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border max-mobile:hidden" />
           <Button
             variant="ghost"
             size="icon"
@@ -122,6 +134,21 @@ export function SiteHeader() {
                       <ArrowUpRight className="size-4" />
                     </Link>
                   </DialogPrimitive.Close>
+                ))}
+              </nav>
+              <nav className="mt-1 flex items-center gap-1 pt-3" aria-label="Social links">
+                {socials.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    onClick={() => setOpen(false)}
+                    className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-primary [&_svg]:size-[18px]"
+                  >
+                    <Icon />
+                  </a>
                 ))}
               </nav>
             </DialogContent>
