@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -19,8 +19,9 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 
 const emptySubscribe = () => () => {};
 
-function isActive(href: string, pathname: string, section: string) {
-  if (href.startsWith("/#")) return pathname === "/" && section === href.slice(2);
+function isActive(href: string, pathname: string) {
+  if (href === "/#home") return pathname === "/";
+  if (href.startsWith("/#")) return false;
   return pathname === href || pathname.startsWith(href + "/");
 }
 
@@ -41,20 +42,7 @@ export function SiteHeader() {
     () => true,
     () => false,
   );
-  const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (pathname !== "/") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-15% 0px -65% 0px" },
-    );
-    document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-surface/92 backdrop-blur-[16px]">
@@ -70,7 +58,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isActive(item.href, pathname, active) ? "page" : undefined}
+              aria-current={isActive(item.href, pathname) ? "page" : undefined}
               className={navLink + " max-tablet:text-[14px]"}
             >
               {item.label}

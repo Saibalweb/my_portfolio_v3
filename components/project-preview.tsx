@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowUpRight,
   Check,
@@ -13,11 +14,25 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { IconBox } from "@/components/primitives";
-import type { Project } from "@/lib/portfolio";
+import type { ProjectMeta } from "@/lib/projects";
 
 const posterClass = ["bg-secondary", "bg-accent", "bg-preview"];
 
-export function ProjectPreview({ project }: { project: Project }) {
+export function ProjectPreview({ project }: { project: ProjectMeta }) {
+  if (project.cover) {
+    return (
+      <div className="relative min-h-[280px] overflow-hidden bg-preview">
+        <Image
+          src={project.cover.src}
+          alt={project.cover.alt || project.name + " project preview"}
+          fill
+          sizes="(max-width: 700px) 100vw, (max-width: 1200px) 40vw, 480px"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className="flex min-w-0 flex-col items-center justify-center bg-preview px-8 pt-10 pb-[23px] max-tablet:px-6 max-compact:p-[32px_30px_22px]"
@@ -33,7 +48,7 @@ export function ProjectPreview({ project }: { project: Project }) {
           <span>{project.name.toLowerCase()}.app</span>
           <ArrowUpRight className="ml-auto size-3" />
         </div>
-        {project.id === "docrx" ? (
+        {project.slug === "docrx" ? (
           <div className="p-[19px] text-[10px]">
             <div className="flex items-center gap-2">
               <IconBox size="mock">
@@ -84,7 +99,7 @@ export function ProjectPreview({ project }: { project: Project }) {
               <ArrowUpRight className="size-4" />
             </div>
           </div>
-        ) : project.id === "friendly" ? (
+        ) : project.slug === "friendly" ? (
           <div className="p-[19px] text-[10px]">
             <div className="flex items-center gap-2">
               <IconBox size="mock">

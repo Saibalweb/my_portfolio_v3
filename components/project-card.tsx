@@ -1,20 +1,18 @@
-"use client";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { GitHubIcon } from "@/components/brand-icons";
 import { ProjectPreview } from "@/components/project-preview";
-import { profile, type Project } from "@/lib/portfolio";
+import { profile } from "@/lib/portfolio";
+import type { ProjectMeta } from "@/lib/projects";
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index }: { project: ProjectMeta; index: number }) {
+  const href = `/work/${project.slug}`;
+  const secondaryHref = project.liveUrl ?? profile.github;
+  const secondaryLabel = project.liveUrl ? "View live site" : "GitHub Profile";
+
   return (
     <Card className="grid grid-cols-[1.42fr_1fr] overflow-hidden shadow-none transition-shadow hover:border-primary/30 hover:shadow-[0_8px_24px_rgb(var(--shadow-color)_/_0.04)] max-mobile:grid-cols-[1.2fr_1fr] max-compact:grid-cols-1">
       <div className="flex flex-col items-start p-[38px] max-tablet:p-7 max-mobile:p-[25px] max-compact:p-[25px_22px]">
@@ -29,7 +27,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           <span className="ml-auto text-[13px] text-muted-foreground">0{index + 1}</span>
         </div>
         <h3 className="mt-4 text-[26px] leading-[1.3] font-semibold tracking-[-0.6px] max-tablet:text-[24px] max-mobile:text-[22px] max-compact:mt-[17px] max-compact:text-[22px]">
-          {project.name} <span>— {project.title}</span>
+          <Link href={href} className="transition-colors hover:text-primary">
+            {project.name} <span>— {project.title}</span>
+          </Link>
         </h3>
         <p className="mt-[13px] text-[15px] leading-[1.8] text-muted-foreground">
           {project.description}
@@ -53,52 +53,19 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           ))}
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-6 pt-7 max-tablet:gap-[15px] max-compact:gap-6">
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="link" className="h-auto p-0 text-sm">
-                View Case Study <ArrowRight />
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <Badge className="w-fit">{project.category}</Badge>
-              <DialogTitle className="pr-5 text-2xl font-semibold tracking-tight">
-                {project.name} — {project.title}
-              </DialogTitle>
-              <DialogDescription className="leading-relaxed text-muted-foreground">
-                {project.description}
-              </DialogDescription>
-              {[
-                ["The challenge", project.challenge],
-                ["The approach", project.approach],
-                ["The result", project.outcome],
-              ].map(([label, text]) => (
-                <div key={label}>
-                  <h4 className="mb-2 font-semibold">{label}</h4>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
-                </div>
-              ))}
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <Badge key={tech} variant="secondary">
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-              <Button asChild className="w-fit">
-                <a href={project.link} target="_blank" rel="noreferrer">
-                  Explore the original project <ArrowUpRight />
-                </a>
-              </Button>
-            </DialogContent>
-          </Dialog>
+          <Button asChild variant="link" className="h-auto p-0 text-sm">
+            <Link href={href}>
+              View Case Study <ArrowRight />
+            </Link>
+          </Button>
           <Button
             asChild
             variant="ghost"
             className="h-auto p-0 text-sm text-muted-foreground hover:bg-transparent max-compact:hidden"
           >
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <GitHubIcon />
-              GitHub Profile <ArrowUpRight className="size-3!" />
+            <a href={secondaryHref} target="_blank" rel="noreferrer">
+              {project.liveUrl ? null : <GitHubIcon />}
+              {secondaryLabel} <ArrowUpRight className="size-3!" />
             </a>
           </Button>
         </div>

@@ -10,81 +10,10 @@ export const profile = {
 
 export const navigation = [
   { label: "Home", href: "/#home" },
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
-
-export const projects = [
-  {
-    id: "docrx",
-    name: "DocRx",
-    category: "Healthcare · Mobile App",
-    status: "Digital health",
-    title: "Digital Prescription & Patient Portal",
-    description:
-      "A mobile-first medical records application empowering healthcare practitioners to author digital prescriptions, manage patient information, and keep medical records organized.",
-    features: [
-      "Digital prescription creation",
-      "Patient medical history",
-      "Secure digital records",
-      "PDF prescription generation",
-    ],
-    stack: ["React Native", "Expo", "Node.js", "MongoDB", "Express"],
-    challenge:
-      "Give doctors a straightforward way to create prescriptions and manage patient records without interrupting the consultation.",
-    approach:
-      "A focused React Native interface connects prescription authoring and patient management to a structured Node.js and Express backend. Reusable form components keep the workflow consistent across screens.",
-    outcome:
-      "One connected workflow for prescription creation, patient information, and digital record storage.",
-    link: "https://www.saibal.dev/project/docrx",
-  },
-  {
-    id: "friendly",
-    name: "Friendly",
-    category: "Social · Mobile App",
-    status: "Community platform",
-    title: "Real-Time Community & Interactive Feed",
-    description:
-      "A social platform built around connecting people. An intuitive mobile feed brings together user profiles, posts, likes, and everyday conversations.",
-    features: [
-      "Authenticated user profiles",
-      "Interactive community feed",
-      "Posts and social interactions",
-      "Cross-platform mobile UI",
-    ],
-    stack: ["React Native", "Expo", "Node.js", "Express.js", "MongoDB"],
-    challenge:
-      "Make the essential social interactions feel natural on a mobile screen, while keeping the application modular and maintainable.",
-    approach:
-      "Reusable feed and profile components share a consistent interface, with authenticated backend endpoints supporting accounts and post interactions.",
-    outcome: "A unified mobile experience for discovering posts and connecting with other people.",
-    link: "https://www.saibal.dev/project/friendly",
-  },
-  {
-    id: "nadplay",
-    name: "NadPlay",
-    category: "Entertainment · Streaming",
-    status: "Movie discovery",
-    title: "Movie Discovery & Streaming Companion",
-    description:
-      "An entertainment mobile app with a focus on user experience. Browse movies, explore your favorites, and keep a personalized library close at hand.",
-    features: [
-      "Movie discovery experience",
-      "Personalized library",
-      "Favorites and playlists",
-      "Responsive mobile navigation",
-    ],
-    stack: ["React Native", "Expo", "TypeScript", "REST APIs", "Reanimated"],
-    challenge:
-      "Present a rich movie catalog in a mobile interface that stays easy to browse and navigate.",
-    approach:
-      "An image-led catalog, reusable movie cards, and clear navigation connect discovery with a personalized collection of favorites.",
-    outcome: "A cohesive viewing companion that makes discovering and saving movies simple.",
-    link: "https://www.saibal.dev/project/nadplay",
-  },
-] as const;
-export type Project = (typeof projects)[number];
 
 export const services = [
   {

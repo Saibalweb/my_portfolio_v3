@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import {
-  WorkSection,
+  FeaturedWorkSection,
   ServicesSection,
   ProcessSection,
   ExperienceSection,
@@ -8,11 +9,15 @@ import {
 } from "@/components/portfolio-sections";
 import { ContactSection } from "@/components/contact-section";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <main id="main-content">
       <Hero />
-      <WorkSection />
+      <FeaturedWorkSection />
       <ServicesSection />
       <ProcessSection />
       <ExperienceSection />

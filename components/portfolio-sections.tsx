@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { ProjectCard } from "@/components/project-card";
@@ -6,7 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/icon";
 import { Container, Section, IconBox, textLinkClass } from "@/components/primitives";
-import { experience, process, profile, projects, services, stack } from "@/lib/portfolio";
+import { experience, process, profile, services, stack } from "@/lib/portfolio";
+import { getFeaturedProjects } from "@/lib/projects";
 
 const grid4 =
   "grid grid-cols-4 gap-5 max-tablet:gap-3.5 max-mobile:grid-cols-2 max-mobile:gap-5 max-compact:gap-3.5 max-xs:grid-cols-1";
@@ -15,7 +17,8 @@ const cardPad =
 const cardTitle = "text-[17px] leading-[1.4] max-mobile:text-[18px] max-compact:text-[16px]";
 const cardDescription = "mt-[7px] text-sm leading-[1.8] max-compact:leading-[1.75] ";
 
-export function WorkSection() {
+export function FeaturedWorkSection() {
+  const projects = getFeaturedProjects(3);
   return (
     <Section id="work">
       <Container>
@@ -37,14 +40,14 @@ export function WorkSection() {
         </div>
         <div className="grid gap-8 max-compact:gap-6">
           {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
         <div className="mt-[42px] text-center max-compact:mt-7">
           <Button asChild variant="outline" className="text-sm">
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              View All Projects on GitHub <ArrowRight />
-            </a>
+            <Link href="/work">
+              View All Case Studies <ArrowRight />
+            </Link>
           </Button>
         </div>
       </Container>
