@@ -138,6 +138,22 @@ export function ProcessSection() {
   );
 }
 
+function ExperiencePoints({ points }: { points: readonly string[] }) {
+  return (
+    <ul className="grid list-none gap-2.5 p-0">
+      {points.map((point) => (
+        <li
+          key={point}
+          className="flex items-start gap-2 text-sm leading-[1.75] text-muted-foreground"
+        >
+          <Check className="mt-[3px] size-[13px] shrink-0 text-primary" />
+          {point}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ExperienceSection() {
   return (
     <Section id="experience" surface>
@@ -145,48 +161,77 @@ export function ExperienceSection() {
         <SectionHeading
           eyebrow="Track Record"
           title="Experience & Real-World Work"
-          description="Commercial engineering experience, independent development, and a hands-on approach to building useful software."
+          description="Hands-on experience across freelance product work, open-source tooling, and commercial mobile app engineering."
         />
-        <div className="grid grid-cols-2 gap-8 max-compact:grid-cols-1 max-compact:gap-[30px]">
-          {experience.map((group) => (
-            <div key={group.title}>
-              <h3 className="mb-5 flex items-center gap-2 text-sm font-semibold text-primary max-compact:mb-[15px]">
-                <Icon name={group.icon} className="size-[17px]" />
-                {group.title}
-              </h3>
-              <div className="grid gap-[18px]">
-                {group.roles.map((role) => (
-                  <Card key={role.title} className="bg-background shadow-none">
-                    <CardHeader className="p-[26px_26px_17px] max-compact:p-[22px_20px_16px]">
-                      <div className="flex items-start justify-between gap-3 max-tablet:flex-col max-tablet:gap-[7px] max-compact:flex-row">
-                        <CardTitle className="text-[17px] leading-[1.4]">{role.title}</CardTitle>
-                        <Badge
-                          variant="secondary"
-                          className="px-1.5 py-[3px] text-xs whitespace-nowrap"
-                        >
-                          {role.period}
-                        </Badge>
-                      </div>
-                      <p className="mt-[3px] text-[13px] text-primary">{role.company}</p>
-                    </CardHeader>
-                    <CardContent className="px-[26px] pt-0 pb-[26px] max-compact:px-5 max-compact:pb-[22px]">
-                      <ul className="grid list-none gap-2.5 p-0">
-                        {role.points.map((point) => (
-                          <li
-                            key={point}
-                            className="flex items-start gap-2 text-sm leading-[1.75] text-muted-foreground"
-                          >
-                            <Check className="mt-[3px] size-[13px] shrink-0 text-primary" />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="relative mx-auto max-w-[900px]">
+          <span
+            aria-hidden="true"
+            className="absolute top-[26px] bottom-[26px] left-[18px] w-px bg-border"
+          />
+          <div className="grid gap-5 max-compact:gap-4">
+            {experience.map((entry) => (
+              <article key={entry.title} className="relative pl-[62px] max-compact:pl-[54px]">
+                <IconBox
+                  size="sm"
+                  className="absolute top-[18px] left-0 z-10 rounded-full border border-border bg-card shadow-[0_0_0_4px_var(--surface)]"
+                >
+                  <Icon name={entry.icon} />
+                </IconBox>
+                <Card className="bg-background shadow-none transition-colors hover:border-primary/25">
+                  <CardHeader className="p-[26px_26px_18px] max-compact:p-[22px_20px_16px]">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                      <CardTitle className="text-[18px] leading-[1.4] max-compact:text-[17px]">
+                        {entry.title}
+                      </CardTitle>
+                      <Badge
+                        variant={entry.current ? "default" : "secondary"}
+                        className="gap-2 px-2 py-[3px] text-xs whitespace-nowrap"
+                      >
+                        {entry.current ? (
+                          <>
+                            <span className="inline-block size-1.5 rounded-full bg-primary" />
+                            {entry.period}
+                          </>
+                        ) : (
+                          entry.period
+                        )}
+                      </Badge>
+                    </div>
+                    <p className="mt-[3px] text-[13px] font-medium text-primary">{entry.company}</p>
+                  </CardHeader>
+                  <CardContent className="px-[26px] pt-0 pb-[24px] max-compact:px-5 max-compact:pb-5">
+                    {entry.roles ? (
+                      <>
+                        <p className="mb-4 text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                          {entry.progressionLabel}
+                        </p>
+                        <div className="grid gap-5">
+                          {entry.roles.map((role, index) => (
+                            <div
+                              key={role.title}
+                              className={index > 0 ? "border-t border-border pt-5" : undefined}
+                            >
+                              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                                <h4 className="text-[15px] leading-[1.5] font-semibold">
+                                  {role.title}
+                                </h4>
+                                <span className="text-xs text-muted-foreground">{role.period}</span>
+                              </div>
+                              <div className="mt-3">
+                                <ExperiencePoints points={role.points} />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <ExperiencePoints points={entry.points ?? []} />
+                    )}
+                  </CardContent>
+                </Card>
+              </article>
+            ))}
+          </div>
         </div>
       </Container>
     </Section>

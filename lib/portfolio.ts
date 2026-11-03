@@ -89,58 +89,73 @@ export const process = [
   },
 ] as const;
 
-export const experience = [
+type ExperienceRole = {
+  title: string;
+  period: string;
+  points: readonly string[];
+};
+
+type ExperienceEntry = {
+  title: string;
+  company: string;
+  period: string;
+  icon: string;
+  current?: boolean;
+  points?: readonly string[];
+  progressionLabel?: string;
+  roles?: readonly ExperienceRole[];
+};
+
+export const experience: readonly ExperienceEntry[] = [
   {
-    title: "Commercial Full-Time Roles",
+    title: "Freelance Mobile & Web Developer",
+    company: "Independent · Freelance / Contract",
+    period: "Feb 2025 – Present",
+    icon: "code",
+    current: true,
+    points: [
+      "Partnering directly with founders to plan and develop mobile and web products.",
+      "Working across frontend interfaces, backend APIs, and application deployment.",
+      "Direct developer-to-client communication throughout the project.",
+    ],
+  },
+  {
+    title: "Open Source & Tooling Builder",
+    company: "GitHub Community · @saibalweb",
+    period: "Ongoing",
+    icon: "terminal",
+    points: [
+      "Building and sharing projects across mobile development and cloud tooling.",
+      "Exploring reusable components and practical cross-platform architecture patterns.",
+    ],
+  },
+  {
+    title: "Mobile App Developer",
+    company: "Trigital Technologies Pvt Ltd",
+    period: "Nov 2023 – Feb 2025",
     icon: "building",
+    progressionLabel: "Career progression",
     roles: [
       {
-        title: "Frontend Software Engineer",
-        company: "Trigital Technologies Pvt Ltd",
+        title: "Mobile App Developer",
         period: "Feb 2024 – Feb 2025",
         points: [
-          "Built and maintained multi-screen React Native applications for commercial projects.",
-          "Worked on reusable interfaces, application integrations, and dependable user flows.",
-          "Collaborated with the engineering team to refine application performance and reliability.",
+          "Built and maintained cross-platform React Native applications for commercial projects.",
+          "Developed reusable mobile interfaces, application integrations, and dependable user flows.",
+          "Collaborated with the engineering team to improve app performance and reliability.",
         ],
       },
       {
-        title: "Frontend Engineering Intern",
-        company: "Trigital Technologies Pvt Ltd",
+        title: "Mobile App Developer Intern",
         period: "Nov 2023 – Jan 2024",
         points: [
-          "Developed modular React components following the team's design specifications.",
-          "Resolved responsive interface issues and supported cross-browser testing.",
+          "Developed modular React Native screens and components following the team's design specifications.",
+          "Resolved responsive interface issues and supported cross-device testing.",
         ],
       },
     ],
   },
-  {
-    title: "Independent Practice & Open Source",
-    icon: "code",
-    roles: [
-      {
-        title: "Freelance Mobile & Web Developer",
-        company: "Independent · Freelance / Contract",
-        period: "Feb 2025 – Present",
-        points: [
-          "Partnering directly with founders to plan and develop mobile and web products.",
-          "Working across frontend interfaces, backend APIs, and application deployment.",
-          "Direct developer-to-client communication throughout the project.",
-        ],
-      },
-      {
-        title: "Open Source & Tooling Builder",
-        company: "GitHub Community · @saibalweb",
-        period: "Ongoing",
-        points: [
-          "Building and sharing projects across mobile development and cloud tooling.",
-          "Exploring reusable components and practical cross-platform architecture patterns.",
-        ],
-      },
-    ],
-  },
-] as const;
+];
 
 export const stack = [
   {
