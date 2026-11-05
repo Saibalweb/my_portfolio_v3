@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SectionHeading } from "@/components/section-heading";
-import { PostCard } from "@/components/post-card";
-import { Container } from "@/components/primitives";
-import { getAllPosts } from "@/lib/posts";
+import { CompactPostCard } from "@/components/compact-post-card";
+import { FeaturedPostCard } from "@/components/featured-post-card";
+import { CollectionLabel, Container } from "@/components/primitives";
+import { getPostListing } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Blog — Saibal Kole",
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
+  const { featured, rest } = getPostListing(2);
+
   return (
     <main id="main-content">
       <section className="w-full pt-[76px] pb-[100px] max-mobile:pt-[76px] max-mobile:pb-[76px] max-compact:pt-[54px] max-compact:pb-[60px]">
@@ -29,11 +31,30 @@ export default function BlogPage() {
             title="Notes from building things"
             description="Practical write-ups on mobile and web engineering, interface decisions, and the details that make products hold up."
           />
-          {posts.length > 0 ? (
-            <div className="mx-auto grid max-w-[860px] gap-5">
-              {posts.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
+          {featured.length > 0 || rest.length > 0 ? (
+            <div className="mx-auto max-w-[860px]">
+              {featured.length > 0 && (
+                <div>
+                  <CollectionLabel>Featured writing</CollectionLabel>
+                  <div className="grid gap-6 max-compact:gap-5">
+                    {featured.map((post) => (
+                      <FeaturedPostCard key={post.slug} post={post} />
+                    ))}
+                  </div>
+                </div>
+              )}
+              {rest.length > 0 && (
+                <div className={featured.length > 0 ? "mt-14 max-compact:mt-10" : undefined}>
+                  <CollectionLabel>
+                    {featured.length > 0 ? "More writing" : "All writing"}
+                  </CollectionLabel>
+                  <div className="grid grid-cols-2 gap-4 tablet:grid-cols-3 tablet:gap-5">
+                    {rest.map((post) => (
+                      <CompactPostCard key={post.slug} post={post} />
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <p className="text-muted-foreground">No posts published yet — check back soon.</p>

@@ -69,6 +69,23 @@ export function IconBox({
   );
 }
 
+export function CollectionLabel({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("mb-5 flex items-center gap-3", className)}>
+      <span className="font-heading text-[11px] font-semibold tracking-[0.15em] text-primary uppercase">
+        {children}
+      </span>
+      <span aria-hidden="true" className="h-px flex-1 bg-border" />
+    </div>
+  );
+}
+
 export function StatusDot({ className }: { className?: string }) {
   return (
     <span

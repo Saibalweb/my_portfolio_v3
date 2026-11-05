@@ -6,9 +6,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/icon";
-import { Container, Section, IconBox, textLinkClass } from "@/components/primitives";
+import {
+  CollectionLabel,
+  Container,
+  Section,
+  IconBox,
+  textLinkClass,
+} from "@/components/primitives";
 import { experience, process, profile, services, stack } from "@/lib/portfolio";
-import { getFeaturedProjects } from "@/lib/projects";
+import { getProjectListing } from "@/lib/projects";
 
 const grid4 =
   "grid grid-cols-4 gap-5 max-tablet:gap-3.5 max-mobile:grid-cols-2 max-mobile:gap-5 max-compact:gap-3.5 max-xs:grid-cols-1";
@@ -18,7 +24,8 @@ const cardTitle = "text-[17px] leading-[1.4] max-mobile:text-[18px] max-compact:
 const cardDescription = "mt-[7px] text-sm leading-[1.8] max-compact:leading-[1.75] ";
 
 export function FeaturedWorkSection() {
-  const projects = getFeaturedProjects(3);
+  const { featured } = getProjectListing(2);
+
   return (
     <Section id="work">
       <Container>
@@ -38,15 +45,20 @@ export function FeaturedWorkSection() {
             Explore my GitHub <ArrowUpRight />
           </a>
         </div>
-        <div className="grid gap-8 max-compact:gap-6">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
+        {featured.length > 0 && (
+          <div>
+            <CollectionLabel>Featured work</CollectionLabel>
+            <div className="grid gap-8 max-compact:gap-6">
+              {featured.map((project, index) => (
+                <ProjectCard key={project.slug} project={project} index={index} />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="mt-[42px] text-center max-compact:mt-7">
           <Button asChild variant="outline" className="text-sm">
             <Link href="/work">
-              View All Case Studies <ArrowRight />
+              View All Works <ArrowRight />
             </Link>
           </Button>
         </div>

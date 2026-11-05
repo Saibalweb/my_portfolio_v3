@@ -140,6 +140,19 @@ export function getFeaturedProjects(limit = 3): ProjectMeta[] {
     .slice(0, limit);
 }
 
+export function getProjectListing(limit = 2): { featured: ProjectMeta[]; rest: ProjectMeta[] } {
+  const projects = getAllProjects();
+  const flagged = projects.filter((project) => project.featured);
+  const unflagged = projects.filter((project) => !project.featured);
+  const featured = [...flagged, ...unflagged].slice(0, limit);
+  const featuredSlugs = new Set(featured.map((project) => project.slug));
+
+  return {
+    featured,
+    rest: projects.filter((project) => !featuredSlugs.has(project.slug)),
+  };
+}
+
 export function getProjectBySlug(slug: string): Project | null {
   try {
     return readProject(slug);

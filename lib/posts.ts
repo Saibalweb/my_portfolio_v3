@@ -4,6 +4,13 @@ import matter from "gray-matter";
 
 const postsDirectory = path.join(process.cwd(), "content", "blog");
 
+export type PostMedia = {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
+
 export type PostMeta = {
   slug: string;
   title: string;
@@ -11,6 +18,8 @@ export type PostMeta = {
   date: string;
   tags: string[];
   readingTime: string;
+  featured: boolean;
+  cover?: PostMedia;
 };
 
 export type Post = PostMeta & { content: string };
@@ -18,6 +27,25 @@ export type Post = PostMeta & { content: string };
 function estimateReadingTime(content: string) {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
+function parseMedia(value: unknown): PostMedia | undefined {
+  if (typeof value === "string") {
+    const src = value.trim();
+    return src ? { src, alt: "" } : undefined;
+  }
+  if (!value || typeof value !== "object") return undefined;
+
+  const media = value as Record<string, unknown>;
+  const src = typeof media.src === "string" ? media.src.trim() : "";
+  if (!src) return undefined;
+
+  return {
+    src,
+    alt: typeof media.alt === "string" ? media.alt.trim() : "",
+    width: Number.isFinite(Number(media.width)) ? Number(media.width) : undefined,
+    height: Number.isFinite(Number(media.height)) ? Number(media.height) : undefined,
+  };
 }
 
 function getSlugs() {
@@ -41,10 +69,12 @@ function readPost(slug: string): Post {
   return {
     slug,
     title: data.title ?? slug,
-    description: data.description ?? "",
+    description: String(data.description ?? data.subtitle ?? ""),
     date: data.date ? String(data.date) : "",
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     readingTime: data.readingTime ? String(data.readingTime) : estimateReadingTime(content),
+    featured: data.featured === true,
+    cover: parseMedia(data.cover ?? data.image),
     content,
   };
 }
@@ -60,6 +90,19 @@ export function getAllPosts(): PostMeta[] {
       return meta;
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+export function getPostListing(limit = 2): { featured: PostMeta[]; rest: PostMeta[] } {
+  const posts = getAllPosts();
+  const flagged = posts.filter((post) => post.featured);
+  const unflagged = posts.filter((post) => !post.featured);
+  const featured = [...flagged, ...unflagged].slice(0, limit);
+  const featuredSlugs = new Set(featured.map((post) => post.slug));
+
+  return {
+    featured,
+    rest: posts.filter((post) => !featuredSlugs.has(post.slug)),
+  };
 }
 
 export function getPostBySlug(slug: string): Post | null {

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
+import { CompactProjectCard } from "@/components/compact-project-card";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectCta } from "@/components/project-cta";
-import { Container, textLinkClass } from "@/components/primitives";
-import { getAllProjects } from "@/lib/projects";
+import { CollectionLabel, Container, textLinkClass } from "@/components/primitives";
+import { getProjectListing } from "@/lib/projects";
 import { profile } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const projects = getAllProjects();
+  const { featured, rest } = getProjectListing(2);
 
   return (
     <main id="main-content">
@@ -44,11 +45,28 @@ export default function WorkPage() {
               Explore my GitHub <ArrowUpRight />
             </a>
           </div>
-          <div className="grid gap-8 max-compact:gap-6">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
-            ))}
-          </div>
+          {featured.length > 0 && (
+            <div>
+              <CollectionLabel>Featured work</CollectionLabel>
+              <div className="grid gap-8 max-compact:gap-6">
+                {featured.map((project, index) => (
+                  <ProjectCard key={project.slug} project={project} index={index} />
+                ))}
+              </div>
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className={featured.length > 0 ? "mt-14 max-compact:mt-10" : undefined}>
+              <CollectionLabel>
+                {featured.length > 0 ? "More projects" : "All projects"}
+              </CollectionLabel>
+              <div className="grid grid-cols-2 gap-4 tablet:grid-cols-3 tablet:gap-6">
+                {rest.map((project) => (
+                  <CompactProjectCard key={project.slug} project={project} />
+                ))}
+              </div>
+            </div>
+          )}
           <ProjectCta
             className="mt-14"
             title="Want results like these?"
