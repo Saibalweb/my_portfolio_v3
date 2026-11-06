@@ -26,7 +26,7 @@ npm start
 - `components/ui/`: locally owned shadcn-style primitives using Radix, Tailwind, and class-variance-authority.
 - `components/`: portfolio sections, project cards and previews, theme switching, navigation, and inquiry form. `case-study-mdx.tsx` provides media and callout components for case-study MDX; `project-cta.tsx` is the shared conversion band.
 - `content/blog/`: MDX blog posts.
-- `content/projects/`: MDX case studies. Frontmatter drives cards and detail-page metadata; the body drives the narrative.
+- `content/work/`: MDX case studies. Frontmatter drives cards and detail-page metadata; the body drives the narrative.
 - `lib/projects.ts`: project frontmatter parsing, ordering, featured selection, and adjacent-project navigation.
 - `lib/portfolio.ts`: profile, navigation, services, process, experience, and technologies.
 - `public/work/<slug>/`: covers, screenshots, posters, and demo videos for each project.
@@ -42,7 +42,7 @@ npm start
 
 ## Adding a project
 
-1. Create `content/projects/<slug>.mdx`.
+1. Create `content/work/<slug>.mdx`.
 2. Fill in the frontmatter (`name`, `title`, `category`, `status`, `description`, `stack`, `features`, and optional `role`, `timeline`, `year`, `liveUrl`, `repoUrl`, `cover`, `gallery`, `video`). `featured: true` includes it in the home-page selection; `order` controls listing position.
 3. Add media to `public/work/<slug>/` and reference it in the frontmatter.
 4. The case study is statically generated at build time.
@@ -90,4 +90,4 @@ Claims and experience descriptions use the supplied portfolio source. Unverified
 
 ## Verification
 
-`npm run typecheck`, `npm run lint`, and `npm run build` pass. The production build statically generates the home page, `/work`, `/work/docrx`, `/work/friendly`, `/work/nadplay`, the blog routes, `sitemap.xml`, and `robots.txt`.
+`npm run typecheck`, `npm run lint`, and `npm run build` pass. The production build statically generates the home page, `/work`, every `/work/<slug>` case study, the blog routes, `sitemap.xml`, and `robots.txt`.

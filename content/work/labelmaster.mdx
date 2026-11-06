@@ -1,0 +1,153 @@
+---
+name: "LabelMaster"
+title: "Label Production & Invoicing Workspace"
+category: "Operations · Web App"
+status: "Business operations"
+description: "A production workspace that turns weighed label batches into thermal-printed labels, per-customer invoices, payments, and a live view of outstanding dues."
+role: "Full-stack web development"
+featured: true
+order: 2
+stack:
+  - "React"
+  - "TypeScript"
+  - "Vite"
+  - "Tailwind CSS"
+  - "Radix UI"
+  - "Redux Toolkit"
+  - "TanStack Query"
+  - "Supabase"
+  - "PostgreSQL"
+  - "jsPDF"
+features:
+  - "Weight-based label batches with rate snapshots"
+  - "Single and bulk thermal label printing"
+  - "Period-based invoicing and payments"
+  - "Dues aging, archives, and team roles"
+cover:
+  src: "/work/labelmaster/cover.png"
+  alt: "LabelMaster dashboard with label and invoice previews"
+  width: 1376
+  height: 768
+---
+
+## Overview
+
+LabelMaster is a web application for a label production business, built around a simple unit: the label. Each label records a customer, a date, a weight, the rate that applied when it was created, and the amount. Everything else in the workspace hangs off that record.
+
+The app takes a label from creation through printing, then rolls unbilled labels into per-customer invoices. Payments, dues, customer rate history, and team access stay attached to the same record, so the production view and the financial view never drift apart.
+
+## The challenge
+
+A physical label is small; the trail behind it is not. A business that bills by weight has to know which customer a batch belongs to, which rate was agreed, whether the label was printed, whether it has already been billed, and what is still unpaid.
+
+When those facts live in a paper register, a spreadsheet, and a printer queue, the same information gets retyped and diverges. The product needed a fast common path without weakening the record:
+
+- Capture a label in seconds from a customer number and a weight.
+- Preserve the rate and amount that were true when the label was created.
+- Print one label or a whole batch without leaving the browser.
+- Turn a period's unbilled labels into correct invoices, once.
+- Show who owes what without rebuilding the arithmetic by hand.
+- Restrict access to invited members and keep privileged actions out of reach.
+
+## The approach
+
+LabelMaster is a React and TypeScript single-page application backed by Supabase. The interface uses Tailwind CSS and Radix primitives for a compact desktop workspace that still works on a phone. Redux Toolkit holds short-lived state such as the active label draft and the signed-in member. TanStack Query owns server data: customers, labels, invoices, payments, and dues.
+
+The database is treated as part of the product, not a storage detail. Number allocation, invoice generation, payment-status recalculation, bulk print status changes, and customer archival run through Postgres functions and triggers. The client asks for outcomes; it does not stitch multi-table writes together.
+
+```text
+React SPA
+  |-- Redux Toolkit       label draft and auth session
+  |-- TanStack Query      customers, labels, invoices, dues
+  `-- Supabase
+        |-- Auth            invite-only team identity
+        |-- Edge Functions  invite and revoke members
+        `-- PostgreSQL      rates, labels, invoices, payments, RLS/RPCs
+```
+
+## What the app covers
+
+- **Fast label capture** - pick a customer, enter the weight, and the customer's current rate fills in. The SL No is allocated atomically, the amount is calculated and snapshotted, and the new label opens in a print preview.
+- **Thermal output built in** - print a single label or select several and print one sheet per label. Label size comes from presets or a custom size capped to the 4 × 6 in ceiling, with configurable fields and a thermal-safe margin.
+- **PDF for archiving and sharing** - labels and invoices download as PDFs through a lazily loaded jsPDF renderer that follows the print layouts and the same display options.
+- **Invoice generation** - choose a month or custom half-open period, review the unbilled labels for one customer or every customer, set due terms, and generate one invoice per customer. Overlapping periods are detected and skipped.
+- **Payments and dues** - record cash, UPI, bank, or cheque payments against an invoice; the invoice status is recalculated from the payment sum. Dues group by customer with overdue presets and 1–30 / 31–60 / 60+ aging buckets.
+- **Customer and rate history** - rates are effective-dated and cannot overlap. Changing a rate does not rewrite earlier labels or invoices, and archived customers hide their history until restored.
+- **Team access** - invitations are sent from the app, public sign-up stays off, and owner, admin, and staff roles gate invoicing, settings, and customer deletion in both the UI and the database.
+
+## Key decisions
+
+### A label is a priced snapshot
+
+The label stores the rate and amount used at creation instead of joining to a live customer rate. A rate change applies to future labels, not to work already recorded. Once a label is billed, database triggers make it immutable: edits and deletes are only possible while `invoice_id` is null. Invoices extend the same idea by snapshotting the company and customer headers, so reprinting an old document does not pick up a renamed business or a new address.
+
+### Anything spanning tables runs as one transaction
+
+Creating an invoice is not one insert. It allocates the next invoice number, inserts the invoice, and assigns every matching label to it. Those steps run inside a Postgres function, with a row lock on the counter and a role check at the top. Bulk generation is one invoice per customer; a unique index blocks duplicate customer-period rows, and the function skips any existing overlap. The same pattern covers bulk mark-printed and customer soft-delete: the rules are enforced once, server-side, instead of being replayed by each caller.
+
+### Drafts and saved records are different state
+
+Redux Toolkit holds the label being typed; TanStack Query holds what has been saved. The draft can be discarded without touching the cache, and every mutation invalidates the query keys it affects. This kept the form responsive and made the save boundary explicit: the SL No is allocated by the server, while the rate, amount, and audit fields are persisted with the row rather than recomputed later.
+
+### Print CSS first, PDF as an export
+
+Labels print through a dedicated stylesheet that sets the page size, one sheet per label, a 5 mm safe margin, and pure black output for the thermal head. The A4 invoice uses the same approach with repeating table headers. jsPDF is loaded lazily only when someone downloads a file. This keeps the bundle smaller and the browser preview honest, at the cost of relying on the browser's pagination and font handling.
+
+### Roles are enforced where the data lives
+
+RLS is enabled on every table. Reads require an active member. Destructive and privileged paths - invoice generation, settings, customer archive and restore, payment edits - are gated by RPC checks or role-scoped RLS policies rather than trusted to the UI. The interface mirrors the same rules, so buttons disappear for staff, but hiding a button is never the boundary.
+
+## Security and data integrity
+
+The workspace is closed: there is no public sign-up, and new members join through an invite Edge Function that uses the service role only on the server. Owner, admin, and staff capabilities are checked in Postgres, and the role is stored in the employee record rather than a client-editable profile.
+
+Customer deletion is soft. Archived customers and all of their labels, invoices, and payments are hidden together and can be restored by an owner or admin, so a mistaken archive does not destroy financial history. Payment status is maintained by a trigger from the payment rows, and received-by names are snapshotted so history stays readable if a member is later removed.
+
+The remaining gaps are known: the schema is single-company, privileged changes are not yet recorded in a dedicated audit trail, and there is no field-level revision history. Multi-tenant isolation, audit logging, and complete document snapshots are the first items in the roadmap.
+
+## The result
+
+The daily path is short: search a customer, enter a weight, print, repeat. The month-end path is a period picker, a preview of what will be billed, and one action that produces invoices without touching a spreadsheet. Every label in the print queue, every unbilled batch, and every outstanding balance comes from the same record.
+
+The auth, role matrix, label lifecycle, invoice generation, dues, and bulk print paths are covered by Playwright end-to-end runs, with Vitest unit tests around the data, formatting, and document helpers.
+
+The project also made the limits of the current model visible. The label is both a physical artifact and a billing line, and the schema still assumes one company. Those are the next things to fix, not features to add.
+
+## What I learned
+
+- **Model the artifact and the transaction together.** A label is not just a print job; it is the line item an invoice is built from. Designing both at once prevented a second source of truth.
+- **Put invariants in the database.** The billed-label lock, non-overlapping rate ranges, atomic counters, and payment-status trigger caught states that form validation would only have hidden.
+- **Keep outputs next to inputs.** A print preview and an invoice preview shortened the feedback loop more than another validation message would have.
+- **Treat drafts and saved records separately.** The split kept the form fast and made it obvious when data had actually left the browser.
+- **A role check in the client is a convenience, not a control.** The useful work was moving the same rules into RLS and RPCs so every path obeyed them.
+
+## Future implementation
+
+<Callout title="Planned work">
+  The items below are not shipped yet. They are sequenced by product risk: data integrity and scale
+  first, then day-to-day operations, then external integrations.
+</Callout>
+
+### Near term: correctness and scale
+
+- Add `company_id` isolation and scoped RLS so the workspace can serve more than one company.
+- Introduce an audit trail for record access and edits, including payment changes and archived customers.
+- Snapshot customer details on labels, not just invoices, so reprints stay identical after a profile edit.
+- Add CSV export, saved filter presets, and server-side customer lookup for directories beyond a few thousand records.
+- Seed a 12–15k label dataset, run `EXPLAIN ANALYZE` on the list queries, and add concurrency tests for overlapping invoice generation.
+- Evaluate a server-rendered PDF service for consistent pagination and output across browsers and thermal printers.
+
+### Next: operations
+
+- Customer statements, payment reminders, and invoice delivery over email or WhatsApp.
+- Two-factor authentication and enterprise sign-in for larger teams.
+- Real printer status and direct printing, instead of relying on the browser print dialog.
+- A dedicated label history view and a hard-delete flow that preserves attribution.
+- Currency, tax, and logo configuration for businesses outside the current defaults.
+
+### Later: integration and assistance
+
+- Accounting exports and integrations with bookkeeping tools.
+- Barcode and QR scanning at label creation and dispatch.
+- Business analytics, production trends, and receivable reporting.
+- Multi-branch support and shareable invoice links with expiry and revocation.

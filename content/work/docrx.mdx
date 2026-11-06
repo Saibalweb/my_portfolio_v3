@@ -1,0 +1,140 @@
+---
+name: "DocRx"
+title: "Prescription Authoring & Patient Records Platform"
+category: "Healthcare · Web App"
+status: "Digital health"
+description: "A browser-based prescription workspace that takes a doctor from patient lookup to a print-ready document and a searchable medical record."
+role: "Full-stack web development"
+featured: true
+order: 1
+stack:
+  - "React"
+  - "TypeScript"
+  - "Vite"
+  - "Tailwind CSS"
+  - "Radix UI"
+  - "Redux Toolkit"
+  - "TanStack Query"
+  - "Supabase"
+  - "PostgreSQL"
+features:
+  - "Structured prescription authoring"
+  - "Patient lookup and medical history"
+  - "Print-ready prescription output"
+  - "Prescription history and preview links"
+cover:
+  src: "/work/docrx/cover.png"
+  alt: "DocRx landing page with the prescription creator preview"
+  width: 1856
+  height: 971
+---
+
+## Overview
+
+DocRx is a web application for doctors to write prescriptions and keep the surrounding patient record in one place. Patient lookup, medical history, complaints, investigations, diagnosis, medicines, and the practice address all feed a single document that can be printed, saved as PDF, or reopened later.
+
+The workflow is built around the consultation. Instead of treating the prescription as a form that happens after the appointment, DocRx keeps the document visible while the consultation is recorded.
+
+## The challenge
+
+A prescription is a short document with a long trail of context: who the patient is, what was prescribed before, which conditions or allergies matter, and which chamber the doctor is practising from. When that context is spread across paper files and separate tools, it gets retyped, skipped, or lost.
+
+The product needed to make the common path fast without flattening the clinical record:
+
+- Author a prescription without leaving one screen.
+- Reuse existing patient details and history instead of retyping them.
+- Produce a legible document immediately, ready for paper or PDF.
+- Keep every patient and prescription scoped to the doctor who created it.
+- Preserve a usable record for the next consultation.
+
+## The approach
+
+DocRx is a React and TypeScript single-page application backed by Supabase. The workspace is split into a section-based editor and a live prescription preview. The editor moves through five stages - patient details, chief complaint, medical history, investigations, and medicines - while the preview renders the same data as the printed document.
+
+Redux Toolkit owns the in-progress prescription draft. TanStack Query handles saved server data such as prescription history, which keeps form updates fast and gives the history view caching and clear loading and error states. Supabase Auth identifies the doctor, and PostgreSQL stores patients, medical history, chamber addresses, prescriptions, and prescribed medicines.
+
+```text
+React SPA
+  |-- Redux Toolkit       in-progress prescription draft
+  |-- TanStack Query      saved prescriptions and history
+  `-- Supabase
+        |-- Auth          doctor identity
+        `-- PostgreSQL    patients, history, prescriptions, medicines
+```
+
+## What the app covers
+
+- **Patient-first authoring** - search by name or mobile number, prefill available details and the latest medical history, or create a new patient record during the consultation.
+- **Structured consultation** - capture chief complaints, medical and family history, investigations, diagnosis, treatment advice, and multiple medicines with dosage, duration, timing, and notes.
+- **Live document preview** - the prescription layout updates while the form is filled, with a resizable split view on larger screens.
+- **Chamber-aware output** - select a practice address from the doctor profile; the chosen chamber is linked to the prescription and rendered on the document.
+- **History and search** - browse earlier prescriptions, filter by date or status, and reopen, print, or delete a record.
+- **Print and preview links** - isolate the prescription in a print stylesheet for paper or "Save as PDF", and reopen it through a stable URL keyed by an unguessable public ID.
+
+## Key decisions
+
+### One draft, two representations
+
+The editor and the preview read from the same payload. The preview is not a second document builder, so a field cannot look correct in the form and wrong on the printed page. This shortened the feedback loop between writing and checking a prescription.
+
+### Draft state and server state are different problems
+
+Redux Toolkit holds the active prescription while it is being written. TanStack Query manages persisted records. Separating them kept the form responsive, made the save boundary explicit, and gave the history page a place for caching and refetching instead of duplicating server state in the global store.
+
+### Print CSS instead of a PDF library
+
+The document is produced through a dedicated print stylesheet rather than a client-side PDF dependency. That keeps the bundle small and ensures the preview matches the printed output. The tradeoff is less control over pagination and font embedding than a server-rendered PDF pipeline, which is planned as the next step for document output.
+
+### Public IDs for preview links
+
+Saved prescriptions keep an internal numeric key for relationships and a separate UUID `public_id` for preview URLs. Internal sequence numbers stay out of links, and access is still checked against the signed-in doctor when a prescription is opened.
+
+## Security and privacy
+
+Health data needs a tighter default than a typical CRUD application. DocRx uses Supabase Auth, scopes patient and prescription queries to the signed-in doctor, and verifies ownership when a prescription is loaded through its preview URL. The doctor profile stores qualifications and medical registration details that appear on the prescription.
+
+The current enforcement lives at the application layer. Row-level security policies, ownership constraints at the database level, and an audit trail for record access and edits are planned before the product handles real clinical data at scale.
+
+## The result
+
+The result is one connected workflow: patient lookup feeds the consultation, the consultation feeds the document, and the saved prescription returns to a searchable history. A prescription can be written, checked, printed or saved as PDF, and reopened later without switching between disconnected tools.
+
+The project also clarified where the data model needs to go next. The current schema is prescription-centric; a consultation can produce other records, and historical documents should not change when a patient or doctor profile is edited. Those are the first items in the roadmap below.
+
+## What I learned
+
+- **Put the output next to the input.** The live preview caught missing or inconsistent fields earlier than validation messages alone.
+- **Treat drafts and saved records as separate state.** The distinction simplified caching and made the save boundary obvious.
+- **Model the consultation, not just the prescription.** A prescription is one output of a visit. Designing around the document first makes consultation-only records and immutable history harder to add later.
+
+## Future implementation
+
+<Callout title="Planned work">
+  The items below are not shipped yet. They are sequenced by product risk: correctness and data
+  integrity first, then practice operations, then external integrations.
+</Callout>
+
+### Near term: correctness and scale
+
+- Move to a visit-centered model so a consultation can exist with or without a prescription.
+- Snapshot patient, doctor, and chamber details onto each saved visit so historical documents do not change when master data is edited.
+- Replace the multi-step client save with atomic Postgres functions for saving and deleting a prescription.
+- Add row-level security, ownership constraints, and an audit trail.
+- Add pagination and narrower queries for prescription history as record volume grows.
+- Persist in-progress drafts and add a duplicate-previous-prescription flow for follow-ups and refills.
+- Evaluate a server-rendered PDF service for stable pagination and consistent output across browsers.
+
+### Next: practice operations
+
+- Billing, invoices, payments, and receipts.
+- Appointments, follow-ups, and reminders.
+- Staff accounts and role-based access for clinics with multiple users.
+- Multi-doctor and multi-clinic support, with record export and backup.
+- Patient delivery and a patient-facing view for shared prescriptions, with expiring links and revocation.
+
+### Later: integration and assistance
+
+- ABDM/ABHA integration: Health ID, consent, and consented health-record exchange.
+- AI-assisted consultation notes and prescription drafting with explicit consent, review, and audit.
+- Lab and pharmacy integrations.
+- Practice analytics and operational reporting.
