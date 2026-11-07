@@ -36,7 +36,7 @@ export function CompactProjectCard({ project }: { project: ProjectMeta }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4 compact:p-5">
-        <h3 className="line-clamp-1 text-[15px] leading-[1.4] font-semibold tracking-[-0.02em] compact:text-[17px]">
+        <h3 className="line-clamp-1 text-[15px] leading-[1.4] font-semibold tracking-[-0.02em] transition-colors group-hover:text-primary compact:text-[17px]">
           {project.name}
         </h3>
         <p className="line-clamp-2 text-[11px] leading-[1.55] text-muted-foreground compact:text-[13px]">

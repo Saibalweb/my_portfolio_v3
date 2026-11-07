@@ -14,7 +14,12 @@ export function ProjectCard({ project, index }: { project: ProjectMeta; index: n
   const secondaryLabel = project.liveUrl ? "View live site" : "GitHub Profile";
 
   return (
-    <Card className="grid grid-cols-[1.42fr_1fr] overflow-hidden shadow-none transition-shadow hover:border-primary/30 hover:shadow-[0_8px_24px_rgb(var(--shadow-color)_/_0.04)] max-mobile:grid-cols-[1.2fr_1fr] max-compact:grid-cols-1">
+    <Card className="group relative grid grid-cols-[1.42fr_1fr] overflow-hidden shadow-none transition-shadow hover:border-primary/30 hover:shadow-[0_8px_24px_rgb(var(--shadow-color)_/_0.04)] max-mobile:grid-cols-[1.2fr_1fr] max-compact:grid-cols-1">
+      <Link
+        href={href}
+        aria-label={`View ${project.name} case study`}
+        className="absolute inset-0 z-10 rounded-2xl"
+      />
       <div className="flex flex-col items-start p-[38px] max-tablet:p-7 max-mobile:p-[25px] max-compact:p-[25px_22px]">
         <div className="flex w-full flex-wrap items-center gap-[7px]">
           <Badge className="px-2 py-[3px] text-xs">{project.category}</Badge>
@@ -27,7 +32,10 @@ export function ProjectCard({ project, index }: { project: ProjectMeta; index: n
           <span className="ml-auto text-[13px] text-muted-foreground">0{index + 1}</span>
         </div>
         <h3 className="mt-4 text-[26px] leading-[1.3] font-semibold tracking-[-0.6px] max-tablet:text-[24px] max-mobile:text-[22px] max-compact:mt-[17px] max-compact:text-[22px]">
-          <Link href={href} className="transition-colors hover:text-primary">
+          <Link
+            href={href}
+            className="relative z-20 transition-colors group-hover:text-primary hover:text-primary"
+          >
             {project.name} <span>— {project.title}</span>
           </Link>
         </h3>
@@ -53,7 +61,7 @@ export function ProjectCard({ project, index }: { project: ProjectMeta; index: n
           ))}
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-6 pt-7 max-tablet:gap-[15px] max-compact:gap-6">
-          <Button asChild variant="link" className="h-auto p-0 text-sm">
+          <Button asChild variant="link" className="relative z-20 h-auto p-0 text-sm">
             <Link href={href}>
               View Case Study <ArrowRight />
             </Link>
@@ -61,7 +69,7 @@ export function ProjectCard({ project, index }: { project: ProjectMeta; index: n
           <Button
             asChild
             variant="ghost"
-            className="h-auto p-0 text-sm text-muted-foreground hover:bg-transparent max-compact:hidden"
+            className="relative z-20 h-auto p-0 text-sm text-muted-foreground hover:bg-transparent max-compact:hidden"
           >
             <a href={secondaryHref} target="_blank" rel="noreferrer">
               {project.liveUrl ? null : <GitHubIcon />}

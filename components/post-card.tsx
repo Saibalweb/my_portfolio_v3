@@ -31,7 +31,7 @@ export function PostCard({
           </>
         )}
       </div>
-      <h3 className="text-[24px] leading-[1.3] font-semibold tracking-[-0.03em] max-compact:text-[21px]">
+      <h3 className="text-[24px] leading-[1.3] font-semibold tracking-[-0.03em] transition-colors group-hover:text-primary max-compact:text-[21px]">
         {post.title}
       </h3>
       {showDescription && post.description && (

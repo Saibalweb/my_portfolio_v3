@@ -1,8 +1,8 @@
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowUpRight,
   CalendarDays,
-  Code2,
   Globe2,
   Layers,
   ShieldCheck,
@@ -28,7 +28,7 @@ export function Hero() {
             Available for Freelance Projects
           </Badge>
           <p className="mt-6 flex flex-wrap gap-[10px] text-[13px] font-semibold tracking-[0.09em] text-muted-foreground uppercase max-tablet:gap-1.5 max-compact:mt-[23px] max-compact:gap-[7px]">
-            Hi, I&apos;m <span className= "text-primary font-bold ">Saibal Kole</span>
+            Hi, I&apos;m <span className="font-bold text-primary">Saibal Kole</span>
           </p>
           <h1 className="mt-[17px] max-w-[700px] text-[clamp(44px,4vw,60px)] leading-[1.1] font-bold tracking-[-0.055em] max-tablet:text-[46px] max-mobile:text-[40px] max-compact:mt-[15px] max-compact:max-w-[540px] max-compact:text-[clamp(37px,8.7vw,54px)] max-compact:leading-[1.12] max-compact:tracking-[-0.045em] max-tiny:text-[34px]">
             I Build Mobile Apps &amp; Custom Web Solutions<span className="text-cta-text">.</span>
@@ -68,35 +68,38 @@ export function Hero() {
         </div>
         <div className="relative w-full max-w-[440px] justify-self-end pb-2.5 max-compact:mx-2.5 max-compact:w-[calc(100%-20px)] max-compact:max-w-[390px] max-compact:justify-self-center">
           <div className="rounded-[18px] border border-border bg-card p-3 shadow-[0_16px_35px_-18px_rgb(var(--shadow-color)_/_0.2)]">
-            <div className="relative aspect-[1.06] overflow-hidden rounded-[11px] bg-portrait text-portrait-foreground max-mobile:aspect-[0.9] max-compact:aspect-[1.12]">
-              <Badge className="absolute top-[15px] left-[15px] z-[1] gap-[9px] rounded-full bg-card text-[11px] text-foreground shadow-[0_2px_5px_rgb(var(--shadow-color)_/_0.04)] max-mobile:top-2.5 max-mobile:left-2.5 max-compact:top-[13px] max-compact:left-[13px]">
-                <StatusDot />
-                React Native Specialist
-              </Badge>
+            <div className="relative aspect-[0.88] overflow-hidden rounded-[11px] bg-portrait">
+              <Image
+                src="/portfolio/Saibal_pic.webp"
+                alt="Saibal Kole, full-stack and mobile engineer"
+                fill
+                priority
+                sizes="(max-width: 700px) calc(100vw - 68px), (max-width: 960px) 383px, 440px"
+                className="object-cover object-center"
+              />
               <div
-                className="relative flex h-full flex-col justify-center [background-image:linear-gradient(to_right,color-mix(in_srgb,var(--portrait-foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--portrait-foreground)_6%,transparent)_1px,transparent_1px)] [background-size:36px_36px] px-[30px] pt-[66px] pb-[44px] max-tablet:px-6 max-mobile:px-5 max-compact:px-[30px] max-compact:pt-12 max-compact:pb-[34px]"
-                aria-label="Saibal Kole developer monogram"
-              >
-                <span className="self-end opacity-50 [&_svg]:size-[31px]">
-                  <Code2 />
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[color-mix(in_srgb,var(--overlay)_88%,transparent)] via-[color-mix(in_srgb,var(--overlay)_45%,transparent)] to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-[22px] max-mobile:p-[18px] max-compact:p-[22px]">
+                <span className="text-[10px] leading-[1.7] font-semibold tracking-[0.18em] text-white/90">
+                  DESIGN.
+                  <br />
+                  DEVELOP.
+                  <br />
+                  DELIVER.
                 </span>
-                <span className="font-heading text-[164px] leading-[1.05] font-bold tracking-[-16px] max-tablet:text-[140px] max-mobile:text-[120px] max-mobile:tracking-[-12px] max-compact:text-[clamp(130px,35vw,160px)] max-compact:tracking-[-13px]">
-                  sk<span className="text-primary">.</span>
-                </span>
-                <div className="mt-2.5 flex items-center justify-between max-mobile:mt-[17px] max-compact:mt-1.5">
-                  <span className="max-w-[120px] text-[10px] leading-[1.7] font-semibold tracking-[0.18em] max-compact:max-w-[110px]">
-                    DESIGN. DEVELOP. DELIVER.
-                  </span>
-                  <ArrowUpRight className="size-[25px] stroke-1" />
+                <div className="flex flex-col items-end gap-2.5">
+                  <ArrowUpRight className="size-[25px] stroke-1 text-white" />
+                  <div className="flex gap-2 text-[10px] text-white [&_svg]:size-3">
+                    <span className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-1 backdrop-blur-sm">
+                      <Smartphone /> Mobile
+                    </span>
+                    <span className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-1 backdrop-blur-sm">
+                      <Layers /> Full-stack
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <div className="absolute right-4 bottom-[15px] flex gap-2.5 text-[10px] [&_svg]:size-3">
-                <span className="flex items-center gap-1">
-                  <Smartphone /> Mobile
-                </span>
-                <span className="flex items-center gap-1">
-                  <Layers /> Full-stack
-                </span>
               </div>
             </div>
             <div className="flex items-center justify-between gap-3.5 px-1.5 pt-[18px] pb-2.5 max-tablet:flex-wrap max-tablet:gap-2 max-compact:flex-nowrap">

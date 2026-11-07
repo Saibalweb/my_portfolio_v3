@@ -40,7 +40,7 @@ export function CompactPostCard({ post }: { post: PostMeta }) {
             </>
           )}
         </div>
-        <h3 className="line-clamp-2 text-[15px] leading-[1.4] font-semibold tracking-[-0.02em] compact:text-[17px]">
+        <h3 className="line-clamp-2 text-[15px] leading-[1.4] font-semibold tracking-[-0.02em] transition-colors group-hover:text-primary compact:text-[17px]">
           {post.title}
         </h3>
         <span className="mt-auto inline-flex items-center gap-1 pt-1 text-[12px] font-semibold text-primary [&_svg]:size-3.5 [&_svg]:transition-transform group-hover:[&_svg]:translate-x-0.5 group-hover:[&_svg]:-translate-y-0.5">
