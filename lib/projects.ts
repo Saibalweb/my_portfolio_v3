@@ -33,6 +33,7 @@ export type ProjectMeta = {
   stack: string[];
   features: string[];
   liveUrl?: string;
+  liveNote?: string;
   repoUrl?: string;
   cover?: ProjectMedia;
   video?: ProjectVideo;
@@ -113,6 +114,7 @@ function readProject(slug: string): Project {
     stack: asStringArray(data.stack),
     features: asStringArray(data.features),
     liveUrl: asString(data.liveUrl) || undefined,
+    liveNote: asString(data.liveNote) || undefined,
     repoUrl: asString(data.repoUrl) || undefined,
     cover: parseMedia(data.cover),
     video: parseVideo(data.video),

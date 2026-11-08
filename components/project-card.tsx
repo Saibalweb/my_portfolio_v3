@@ -11,7 +11,11 @@ import type { ProjectMeta } from "@/lib/projects";
 export function ProjectCard({ project, index }: { project: ProjectMeta; index: number }) {
   const href = `/work/${project.slug}`;
   const secondaryHref = project.liveUrl ?? profile.github;
-  const secondaryLabel = project.liveUrl ? "View live site" : "GitHub Profile";
+  const secondaryLabel = project.liveUrl
+    ? project.liveNote
+      ? "View private demo"
+      : "View live site"
+    : "GitHub Profile";
 
   return (
     <Card className="group relative grid grid-cols-[1.42fr_1fr] overflow-hidden shadow-none transition-shadow hover:border-primary/30 hover:shadow-[0_8px_24px_rgb(var(--shadow-color)_/_0.04)] max-mobile:grid-cols-[1.2fr_1fr] max-compact:grid-cols-1">

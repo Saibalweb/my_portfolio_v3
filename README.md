@@ -43,7 +43,7 @@ npm start
 ## Adding a project
 
 1. Create `content/work/<slug>.mdx`.
-2. Fill in the frontmatter (`name`, `title`, `category`, `status`, `description`, `stack`, `features`, and optional `role`, `timeline`, `year`, `liveUrl`, `repoUrl`, `cover`, `gallery`, `video`). `featured: true` includes it in the home-page selection; `order` controls listing position.
+2. Fill in the frontmatter (`name`, `title`, `category`, `status`, `description`, `stack`, `features`, and optional `role`, `timeline`, `year`, `liveUrl`, `liveNote`, `repoUrl`, `cover`, `gallery`, `video`). `featured: true` includes it in the home-page selection; `order` controls listing position.
 3. Add media to `public/work/<slug>/` and reference it in the frontmatter.
 4. The case study is statically generated at build time.
 
@@ -72,7 +72,7 @@ video:
 ---
 ```
 
-Inside the MDX body, `CaseStudyFigure`, `CaseStudyVideo`, `Callout`, and `MetricGrid` are available. Gallery images and the demo video can also be declared in frontmatter and are rendered after the narrative.
+Inside the MDX body, `CaseStudyFigure`, `CaseStudyVideo`, `Callout`, and `MetricGrid` are available. Gallery images declared in frontmatter are rendered after the narrative, and the demo video is placed directly after the Overview section.
 
 Media is optional. Without a cover, the illustrated interface preview is used, so pages never break while assets are being prepared. Prefer WebP/AVIF images and compressed H.264 MP4 videos with a poster frame.
 

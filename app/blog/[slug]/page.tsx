@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -57,6 +58,20 @@ export default async function BlogPostPage({ params }: Props) {
           >
             <ArrowLeft /> All posts
           </Link>
+          {post.cover && (
+            <div className="mb-[34px] overflow-hidden rounded-2xl border border-border bg-preview">
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={post.cover.src}
+                  alt={post.cover.alt || post.title}
+                  fill
+                  priority
+                  sizes="(max-width: 760px) 100vw, 760px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          )}
           <header className="mb-[34px] border-b border-border pb-7">
             <div className="flex items-center gap-2 text-[13px] tracking-[0.01em] text-muted-foreground">
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>

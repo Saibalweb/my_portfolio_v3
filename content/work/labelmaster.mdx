@@ -3,8 +3,11 @@ name: "LabelMaster"
 title: "Label Production & Invoicing Workspace"
 category: "Operations · Web App"
 status: "Business operations"
-description: "A production workspace that turns weighed label batches into thermal-printed labels, per-customer invoices, payments, and a live view of outstanding dues."
+description: "A production workspace built for Maira Cam 3D that turns weighed label batches into thermal-printed labels, per-customer invoices, payments, and a live view of outstanding dues."
 role: "Full-stack web development"
+liveUrl: "https://dev.mairacam-dev.pages.dev/login"
+liveNote: "Private demo — login required"
+repoUrl: "https://github.com/Saibalweb/LabelM"
 featured: true
 order: 2
 stack:
@@ -28,11 +31,15 @@ cover:
   alt: "LabelMaster dashboard with label and invoice previews"
   width: 1376
   height: 768
+video:
+  src: "https://jwjldspx1sgmirwv.public.blob.vercel-storage.com/maira-cam-3d-demo.mp4"
+  poster: "/work/labelmaster/video-poster.webp"
+  title: "LabelMaster product demo for Maira Cam 3D"
 ---
 
 ## Overview
 
-LabelMaster is a web application for a label production business, built around a simple unit: the label. Each label records a customer, a date, a weight, the rate that applied when it was created, and the amount. Everything else in the workspace hangs off that record.
+LabelMaster is a web application for a label production business, built around a simple unit: the label. Maira Cam 3D is the client, and LabelMaster is the management console behind its label production and billing. Each label records a customer, a date, a weight, the rate that applied when it was created, and the amount. Everything else in the workspace hangs off that record.
 
 The app takes a label from creation through printing, then rolls unbilled labels into per-customer invoices. Payments, dues, customer rate history, and team access stay attached to the same record, so the production view and the financial view never drift apart.
 

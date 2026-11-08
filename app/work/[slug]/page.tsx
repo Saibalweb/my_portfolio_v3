@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -27,6 +27,44 @@ import styles from "@/components/post-body.module.css";
 export const dynamicParams = false;
 
 const siteUrl = "https://www.saibal.dev";
+
+const mdxOptions: NonNullable<MDXRemoteProps["options"]> = {
+  mdxOptions: {
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [
+      rehypeTableWrapper,
+      rehypeSlug,
+      [
+        rehypeAutolinkHeadings,
+        {
+          behavior: "append",
+          properties: {
+            className: ["heading-anchor"],
+            ariaHidden: true,
+            tabIndex: -1,
+          },
+          content: { type: "text", value: "#" },
+        },
+      ],
+      [
+        rehypePrettyCode,
+        {
+          theme: { light: "github-light", dark: "github-dark" },
+          keepBackground: false,
+        },
+      ],
+    ],
+  },
+};
+
+function splitAfterOverview(content: string) {
+  const match = content.match(/^##\s+Overview[^\n]*\n(?:(?!^##\s)[\s\S])*/m);
+  if (!match || match.index === undefined) {
+    return { before: "", after: content };
+  }
+  const end = match.index + match[0].length;
+  return { before: content.slice(0, end), after: content.slice(end) };
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -100,6 +138,10 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const { before: overviewContent, after: restContent } = project.video
+    ? splitAfterOverview(project.content)
+    : { before: project.content, after: "" };
+
   const { previous, next } = getAdjacentProjects(slug);
   const facts = [
     project.role ? { label: "Role", value: project.role } : null,
@@ -156,7 +198,7 @@ export default async function ProjectPage({ params }: Props) {
               {project.liveUrl ? (
                 <Button asChild variant="outline" size="lg">
                   <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                    View live project <ArrowUpRight />
+                    {project.liveNote ? "View private demo" : "View live project"} <ArrowUpRight />
                   </a>
                 </Button>
               ) : null}
@@ -201,38 +243,28 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="mt-12 grid grid-cols-[minmax(0,1fr)_280px] gap-16 max-mobile:grid-cols-1 max-mobile:gap-10">
             <div className={styles.postBody}>
-              <MDXRemote
-                source={project.content}
-                components={caseStudyMdxComponents}
-                options={{
-                  mdxOptions: {
-                    remarkPlugins: [remarkGfm],
-                    rehypePlugins: [
-                      rehypeTableWrapper,
-                      rehypeSlug,
-                      [
-                        rehypeAutolinkHeadings,
-                        {
-                          behavior: "append",
-                          properties: {
-                            className: ["heading-anchor"],
-                            ariaHidden: true,
-                            tabIndex: -1,
-                          },
-                          content: { type: "text", value: "#" },
-                        },
-                      ],
-                      [
-                        rehypePrettyCode,
-                        {
-                          theme: { light: "github-light", dark: "github-dark" },
-                          keepBackground: false,
-                        },
-                      ],
-                    ],
-                  },
-                }}
-              />
+              {overviewContent ? (
+                <MDXRemote
+                  source={overviewContent}
+                  components={caseStudyMdxComponents}
+                  options={mdxOptions}
+                />
+              ) : null}
+
+              {project.video ? (
+                <section>
+                  <h2>Product demo</h2>
+                  <CaseStudyVideo {...project.video} />
+                </section>
+              ) : null}
+
+              {restContent ? (
+                <MDXRemote
+                  source={restContent}
+                  components={caseStudyMdxComponents}
+                  options={mdxOptions}
+                />
+              ) : null}
             </div>
 
             <aside className="sticky top-[100px] self-start max-mobile:static max-mobile:border-t max-mobile:border-border max-mobile:pt-8">
@@ -268,14 +300,21 @@ export default async function ProjectPage({ params }: Props) {
               {project.liveUrl || project.repoUrl ? (
                 <div className="mt-7 flex flex-col gap-2 border-t border-border pt-5 text-sm">
                   {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-primary [&_svg]:size-3.5"
-                    >
-                      Live project <ArrowUpRight />
-                    </a>
+                    <div className="grid gap-0.5">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-primary [&_svg]:size-3.5"
+                      >
+                        Live project <ArrowUpRight />
+                      </a>
+                      {project.liveNote ? (
+                        <span className="text-xs leading-relaxed text-muted-foreground/80">
+                          {project.liveNote}
+                        </span>
+                      ) : null}
+                    </div>
                   ) : null}
                   {project.repoUrl ? (
                     <a
@@ -307,15 +346,6 @@ export default async function ProjectPage({ params }: Props) {
                   <GalleryItem key={`${item.src}-${index}`} item={item} />
                 ))}
               </div>
-            </section>
-          ) : null}
-
-          {project.video ? (
-            <section className="mt-16">
-              <h2 className="text-[26px] leading-[1.25] font-semibold tracking-[-0.03em]">
-                Product demo
-              </h2>
-              <CaseStudyVideo className="mt-6" {...project.video} />
             </section>
           ) : null}
 
