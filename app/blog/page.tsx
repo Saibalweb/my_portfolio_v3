@@ -4,6 +4,7 @@ import { CompactPostCard } from "@/components/compact-post-card";
 import { FeaturedPostCard } from "@/components/featured-post-card";
 import { CollectionLabel, Container } from "@/components/primitives";
 import { getPostListing } from "@/lib/posts";
+import { baseOpenGraph } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog — Saibal Kole",
@@ -11,10 +12,12 @@ export const metadata: Metadata = {
     "Notes on mobile and full-stack development, interface design, and building reliable products.",
   alternates: { canonical: "/blog" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Blog — Saibal Kole",
     description:
       "Notes on mobile and full-stack development, interface design, and building reliable products.",
     type: "website",
+    url: "/blog",
   },
 };
 

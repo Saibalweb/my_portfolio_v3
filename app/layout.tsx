@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -14,17 +15,45 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.saibal.dev"),
-  title: "Saibal Kole — Freelance Mobile & Full-Stack Developer",
-  description:
-    "Freelance React Native and full-stack developer based in India. Thoughtful mobile applications, Next.js web platforms, and reliable backend systems.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
   openGraph: {
-    title: "Saibal Kole — Mobile & Full-Stack Developer",
-    description:
-      "From idea to launch. React Native apps, Next.js platforms, and practical engineering.",
     type: "website",
+    url: "/",
+    siteName: site.name,
+    locale: site.locale,
+    title: site.socialTitle,
+    description: site.socialDescription,
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    site: site.twitterHandle,
+    creator: site.twitterHandle,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f131c" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

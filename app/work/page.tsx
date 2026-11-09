@@ -7,6 +7,7 @@ import { ProjectCta } from "@/components/project-cta";
 import { CollectionLabel, Container, textLinkClass } from "@/components/primitives";
 import { getProjectListing } from "@/lib/projects";
 import { profile } from "@/lib/portfolio";
+import { baseOpenGraph } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work — Saibal Kole",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "Case studies from React Native mobile apps, web platforms, and backend systems built for founders and growing businesses.",
   alternates: { canonical: "/work" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Work — Saibal Kole",
     description:
       "Case studies from React Native mobile apps, web platforms, and backend systems built for founders and growing businesses.",

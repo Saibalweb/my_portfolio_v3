@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { getAllProjects } from "@/lib/projects";
+import { siteUrl } from "@/lib/site";
 
-const baseUrl = "https://www.saibal.dev";
+const siteUpdated = new Date("2026-12-06");
 
 function toDate(value: string) {
-  if (!value) return new Date();
   const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,31 +16,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: siteUrl,
+      lastModified: siteUpdated,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/work`,
-      lastModified: new Date(),
+      url: `${siteUrl}/work`,
+      lastModified: siteUpdated,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     ...projects.map((project) => ({
-      url: `${baseUrl}/work/${project.slug}`,
-      lastModified: new Date(),
+      url: `${siteUrl}/work/${project.slug}`,
+      lastModified: siteUpdated,
       changeFrequency: "yearly" as const,
       priority: 0.8,
     })),
     {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      url: `${siteUrl}/blog`,
+      lastModified: siteUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     ...posts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
+      url: `${siteUrl}/blog/${post.slug}`,
       lastModified: toDate(post.date),
       changeFrequency: "yearly" as const,
       priority: 0.6,

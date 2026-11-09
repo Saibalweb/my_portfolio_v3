@@ -22,11 +22,10 @@ import {
   getProjectSlugs,
   type ProjectMedia,
 } from "@/lib/projects";
+import { baseOpenGraph, siteUrl } from "@/lib/site";
 import styles from "@/components/post-body.module.css";
 
 export const dynamicParams = false;
-
-const siteUrl = "https://www.saibal.dev";
 
 const mdxOptions: NonNullable<MDXRemoteProps["options"]> = {
   mdxOptions: {
@@ -78,7 +77,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
 
   const title = `${project.name} — ${project.title} — Saibal Kole`;
-  const images = project.cover ? [{ url: project.cover.src, alt: project.cover.alt }] : undefined;
 
   return {
     title,
@@ -86,17 +84,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: project.stack,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
+      ...baseOpenGraph,
       title,
       description: project.description,
       type: "article",
       url: `/work/${project.slug}`,
-      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: project.description,
-      images: project.cover ? [project.cover.src] : undefined,
     },
   };
 }

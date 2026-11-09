@@ -12,6 +12,7 @@ import { rehypeTableWrapper } from "@/lib/rehype-table-wrapper";
 import { PostCard } from "@/components/post-card";
 import { Container } from "@/components/primitives";
 import { getAllPosts, getPostBySlug, getPostSlugs, formatPostDate } from "@/lib/posts";
+import { baseOpenGraph, site } from "@/lib/site";
 import styles from "@/components/post-body.module.css";
 
 export const dynamicParams = false;
@@ -31,10 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
+      ...baseOpenGraph,
       title: post.title,
       description: post.description,
       type: "article",
+      url: `/blog/${post.slug}`,
       publishedTime: post.date || undefined,
+      authors: [site.name],
+      tags: post.tags.length > 0 ? post.tags : undefined,
     },
   };
 }
