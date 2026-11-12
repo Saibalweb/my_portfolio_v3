@@ -20,18 +20,10 @@ import { profile } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 const scopes = ["Mobile App", "Web Platform", "MVP from Scratch", "App Maintenance"];
-const budgets = [
-  "$1,000 – $3,000 USD",
-  "$3,000 – $6,000 USD",
-  "$6,000 – $12,000 USD",
-  "$12,000+ USD",
-  "Let's discuss",
-];
 const timelines = ["As soon as possible", "Within 1 month", "2 – 3 months", "Flexible / Exploring"];
 
 export function ContactSection() {
   const [scope, setScope] = useState("Mobile App");
-  const [budget, setBudget] = useState(budgets[1]);
   const [timeline, setTimeline] = useState(timelines[1]);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
@@ -57,7 +49,6 @@ export function ContactSection() {
       String(form.get("overview")),
       "",
       "Project type: " + scope,
-      "Budget: " + budget,
       "Target launch: " + timeline,
       "",
       "Name: " + String(form.get("name")),
@@ -257,37 +248,20 @@ export function ContactSection() {
                   maxLength={4000}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-[17px] max-compact:grid-cols-1 max-compact:gap-[18px]">
-                <div>
-                  <Label htmlFor="budget">Estimated budget</Label>
-                  <Select value={budget} onValueChange={setBudget}>
-                    <SelectTrigger id="budget">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {budgets.map((item) => (
-                        <SelectItem value={item} key={item}>
-                          {item}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="timeline">Target launch</Label>
-                  <Select value={timeline} onValueChange={setTimeline}>
-                    <SelectTrigger id="timeline">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {timelines.map((item) => (
-                        <SelectItem value={item} key={item}>
-                          {item}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div>
+                <Label htmlFor="timeline">Target launch</Label>
+                <Select value={timeline} onValueChange={setTimeline}>
+                  <SelectTrigger id="timeline">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {timelines.map((item) => (
+                      <SelectItem value={item} key={item}>
+                        {item}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="flex flex-col items-start gap-3">
                 <Button
